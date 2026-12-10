@@ -1,0 +1,4 @@
+reports/
+test-reports/
+*.pending
+.DS_Store

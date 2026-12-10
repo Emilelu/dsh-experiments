@@ -1,0 +1,1 @@
+{"meta":{"title":"Context guard","description":"Keeps long model conversations below a measured route budget with bounded, fail-closed compaction and transient-only retries."}}
