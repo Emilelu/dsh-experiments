@@ -1,0 +1,75 @@
+{
+  "format": 1,
+  "title": {
+    "en": "Emilelu DSH plugins",
+    "zh": "Emilelu 的 DSH 插件"
+  },
+  "description": {
+    "en": "Small, focused DeepSeek Harness plugins. Today: resident-memory relief for long sessions.",
+    "zh": "小而专的 DeepSeek Harness 插件。目前收录：长会话常驻内存裁剪。"
+  },
+  "metadata": {
+    "categories": {
+      "performance": {
+        "title": {
+          "en": "Performance",
+          "zh": "性能"
+        }
+      }
+    },
+    "labels": {
+      "memory": {
+        "title": {
+          "en": "Memory",
+          "zh": "内存"
+        }
+      }
+    },
+    "sortKeys": {}
+  },
+  "plugins": [
+    {
+      "name": "dsh-lean-seed",
+      "title": {
+        "en": "Lean Seed",
+        "zh": "会话历史瘦身"
+      },
+      "description": {
+        "en": "Trim old turns' stream deltas when a session is restored into memory, cutting Host heap use roughly in half for long multi-session work. The on-disk log is never modified.",
+        "zh": "恢复会话时裁掉旧轮次的逐 token 流增量，多长会话并行时常驻内存约减半；磁盘日志一字不改。"
+      },
+      "author": "Emilelu",
+      "homepage": "https://github.com/Emilelu/dsh-lean-seed",
+      "repository": {
+        "url": "https://github.com/Emilelu/dsh-lean-seed"
+      },
+      "metadata": {
+        "category": "performance",
+        "keywords": [
+          "memory",
+          "session",
+          "heap",
+          "restore"
+        ],
+        "labels": [
+          "memory"
+        ],
+        "sortKeys": {}
+      },
+      "versions": [
+        {
+          "version": "0.3.3",
+          "publishTimestamp": 1795959152,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/Emilelu/dsh-lean-seed.git",
+            "commit": "337c48bbc8291a85e9280232ab0597c05dc9610d"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.1"
+          }
+        }
+      ]
+    }
+  ]
+}
