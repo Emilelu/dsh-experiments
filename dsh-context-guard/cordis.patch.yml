@@ -1,0 +1,19 @@
+- insert:
+    - id: context-guard
+      name: '@local/dsh-context-guard'
+      config:
+        provider: magpie-remote
+        model: xingchi/gpt-6.1-sol
+        # Conservative confirmed-safe input budget for this route. The API
+        # accepted about 921K prompt tokens in direct probes; keep headroom
+        # for system/tool envelopes and tokenizer variance.
+        contextWindow: 921467
+        chunkBytes: 500000
+        maxCalls: 64
+        maxLevels: 8
+        summaryMaxTokens: 8192
+        finalMaxTokens: 16384
+        configureRoute: false
+        repairSessionId: ''
+        repairOnce: true
+        selfTest: false
