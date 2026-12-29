@@ -1,0 +1,116 @@
+{
+  "plugins": [
+    {
+      "id": "persona",
+      "name": "@deepseek-ai/dsh-persona"
+    },
+    {
+      "id": "agent-instructions",
+      "name": "@deepseek-ai/dsh-agent-instructions"
+    },
+    {
+      "id": "time-context",
+      "name": "@deepseek-ai/dsh-time-context"
+    },
+    {
+      "id": "tool-bash",
+      "name": "@deepseek-ai/dsh-tool-bash",
+      "disabled": {
+        "tag": "tag:yaml.org,2002:js",
+        "value": "process.platform === 'win32'"
+      }
+    },
+    {
+      "id": "tool-pwsh",
+      "name": "@deepseek-ai/dsh-tool-pwsh",
+      "disabled": {
+        "tag": "tag:yaml.org,2002:js",
+        "value": "process.platform !== 'win32'"
+      }
+    },
+    {
+      "id": "tool-fs",
+      "name": "@deepseek-ai/dsh-tool-fs"
+    },
+    {
+      "id": "tool-fs-search",
+      "name": "@deepseek-ai/dsh-tool-fs-search"
+    },
+    {
+      "id": "tool-jobs",
+      "name": "@deepseek-ai/dsh-tool-jobs"
+    },
+    {
+      "id": "tool-schedule",
+      "name": "@deepseek-ai/dsh-tool-schedule"
+    },
+    {
+      "id": "skill-filesystem",
+      "name": "@deepseek-ai/dsh-skill-filesystem"
+    },
+    {
+      "id": "tool-skill",
+      "name": "@deepseek-ai/dsh-tool-skill"
+    },
+    {
+      "id": "command-goal",
+      "name": "@deepseek-ai/dsh-command-goal"
+    },
+    {
+      "id": "tool-goal",
+      "name": "@deepseek-ai/dsh-tool-goal"
+    },
+    {
+      "id": "planning",
+      "name": "cordis:group"
+    },
+    {
+      "id": "compaction",
+      "name": "cordis:group"
+    },
+    {
+      "id": "delegation",
+      "name": "cordis:group"
+    },
+    {
+      "id": "tool-ask-user",
+      "name": "@deepseek-ai/dsh-tool-ask-user"
+    },
+    {
+      "id": "tool-todo",
+      "name": "@deepseek-ai/dsh-tool-todo"
+    },
+    {
+      "id": "tool-web",
+      "name": "@deepseek-ai/dsh-tool-web"
+    },
+    {
+      "id": "tool-registry-ptc",
+      "name": "@deepseek-ai/dsh-tool-registry-ptc"
+    },
+    {
+      "id": "present",
+      "name": "@deepseek-ai/dsh-tool-present"
+    },
+    {
+      "id": "tool-document",
+      "name": "@deepseek-ai/dsh-tool-document"
+    },
+    {
+      "id": "tool-plugin-manager",
+      "name": "@deepseek-ai/dsh-plugin-manager/tools",
+      "disabled": {
+        "tag": "tag:yaml.org,2002:js",
+        "value": "!ctx.get('profileContext')"
+      }
+    },
+    {
+      "id": "tool-plugin-market",
+      "name": "@deepseek-ai/dsh-plugin-market/tools",
+      "disabled": {
+        "tag": "tag:yaml.org,2002:bool",
+        "value": "true"
+      }
+    }
+  ]
+}

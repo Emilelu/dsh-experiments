@@ -1,0 +1,14 @@
+# Example only. Replace both uppercase aliases with an already authorized model.
+- id: compaction-spine
+  name: dsh-live-compact
+  config:
+    takeoverPresets: true
+    forceCurrentModel: false
+    summarizationProvider: SUMMARY_PROVIDER
+    summarizationModel: SUMMARY_MODEL
+    maxTokens: 65536
+    minSummaryTokens: 32768
+    maxSummaryOmissions: 0
+    maxPressureFailures: 1
+    maxOverflowRetries: 1
+    thresholdRatio: 0.70

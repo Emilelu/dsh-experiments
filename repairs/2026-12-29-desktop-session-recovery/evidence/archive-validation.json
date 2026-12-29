@@ -1,0 +1,46 @@
+{
+  "recordedAt": "2026-12-29T08:37:07.962Z",
+  "validationMode": "offline checks and original-backup fixture patch reproduction; no LLM, no live session writes",
+  "patches": [
+    {
+      "name": "session-manager-workspace-v3",
+      "applyCheck": true,
+      "syntax": true,
+      "exactExpectedSha256": "5a48bb8741cbcc18fff75539cf5d333e44ab95492e00c2f8c89057f275ab3a15",
+      "actualSha256": "5a48bb8741cbcc18fff75539cf5d333e44ab95492e00c2f8c89057f275ab3a15",
+      "exactMatch": true
+    },
+    {
+      "name": "ops-preserve-manager",
+      "applyCheck": true,
+      "syntax": true,
+      "exactExpectedSha256": "4d3ee705931277350e2ec9e3b53ea3afe04fe3573c87cf365a4a487470417575",
+      "actualSha256": "4d3ee705931277350e2ec9e3b53ea3afe04fe3573c87cf365a4a487470417575",
+      "exactMatch": true
+    }
+  ],
+  "regressions": {
+    "workspaceV3AndLegacyPaths": true,
+    "unresolvedPathRejectsBeforeWrite": true,
+    "installedWorkspaceListProjection": true,
+    "officialManagerGuardAndOrder": true,
+    "nativeOpsFragmentAndDedicatedSummary": true,
+    "rejectedGuardLimitReproduced": true,
+    "pythonSyntaxOnly": true
+  },
+  "publicationReview": {
+    "originalRepoClean": true,
+    "legacyProjectsChanged": false,
+    "privateSessionIdsPublished": false,
+    "credentialsPublished": false,
+    "fullTranscriptsPublished": false,
+    "localLinksValidated": true
+  },
+  "wcu": {
+    "version": "0.7.3",
+    "classification": "intentional-control",
+    "accessEnabled": false,
+    "publicExemptionFound": false,
+    "resolution": "No supported exemption identified; protection unchanged"
+  }
+}

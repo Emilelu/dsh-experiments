@@ -1,0 +1,65 @@
+--- a/lib/index.js
++++ b/lib/index.js
+@@ -27,6 +27,7 @@
+ import { existsSync, readFileSync, writeFileSync, rmSync, renameSync } from "node:fs";
+ import { link, lstat, mkdir, readdir, realpath, rename, rm, rmdir } from "node:fs/promises";
+ import { basename, dirname, join } from "node:path";
++import { workspaceDirectory, requireWorkspaceDirectory } from "./compat/workspace-path.mjs";
+ import { randomBytes } from "node:crypto";
+ import { createAnnotationStore } from "./annotation-store.js";
+ import { createWorkspaceArchiveStore, assertWorkspaceId } from "./workspace-archive-store.js";
+@@ -935,11 +936,12 @@
+   /** Ordered workspace projection for the client. */
+   const listWorkspaces = () => {
+-    return ctx.workspaceRegistry.list().map((entity) => {
++    const registry = ctx.get("workspaceRegistry") ?? ctx.workspaceRegistry ?? adapter.workspaceRegistry;
++    return registry.list().map((entity) => {
+       const rawIds = [...workspaceMemberIds(entity)];
+       const selfUpdatedAt = entity.updatedAt ?? entity.record?.updatedAt ?? null;
+       return {
+         id: entity.id,
+         name: entity.title || entity.id,
+         title: entity.title || entity.id,
+-        path: entity.path,
++        path: workspaceDirectory(registry, entity),
+         sessionCount: rawIds.length,
+@@ -1219,7 +1221,8 @@
+         }
+         const byPath = new Map();
+         for (const entity of entities) {
+-          if (typeof entity.path === "string" && !byPath.has(entity.path)) byPath.set(entity.path, entity);
++          const entityPath = workspaceDirectory(registry, entity);
++          if (entityPath !== undefined && !byPath.has(entityPath)) byPath.set(entityPath, entity);
+         }
+         let target = byPath.get(header.cwd);
+         if (target === void 0 && typeof registry.resolveByPath === "function") {
+@@ -1290,6 +1293,7 @@
+      */
+     const repairWorkspaceMembership = async (target, sessionId, storedHeader) => {
+       const registry = ctx.get("workspaceRegistry") ?? ctx.workspaceRegistry ?? adapter.workspaceRegistry;
++      const targetPath = requireWorkspaceDirectory(registry, target);
+       const run = async () => {
+         // Confirm the current accounting from a fresh, readable listing. An
+         // unreadable registry must never be guessed at.
+@@ -1343,9 +1347,9 @@
+           throw error;
+         }
+         const canonical = await canonicalizeDirectory(effective.cwd);
+-        if (canonical === void 0 || canonical !== target.path) {
++        if (canonical === void 0 || canonical !== targetPath) {
+           const error = new Error(
+-            hostMessage("拒绝补全归属：会话当前 cwd（") + effective.cwd + hostMessage("）解析后与目标工作区（") + target.path
++            hostMessage("拒绝补全归属：会话当前 cwd（") + effective.cwd + hostMessage("）解析后与目标工作区（") + targetPath
+             + hostMessage("）不一致，官方接口会拒绝登记；未做任何修改")
+           );
+           error.code = "workspace-repair-unsafe";
+@@ -1500,7 +1504,7 @@
+         error.code = "workspace-not-found";
+         throw error;
+       }
+-      const targetPath = target.path;
++      const targetPath = requireWorkspaceDirectory(registry, target);
+-
++
+       // Fast path: the common case -- the session is already in the
+       // persistence index -- costs one .list() + .find(). The previous

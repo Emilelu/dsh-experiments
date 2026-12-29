@@ -1,0 +1,9 @@
+--- a/lib/presets/ops-ptc/register.js
++++ b/lib/presets/ops-ptc/register.js
+@@ -42,5 +42,5 @@
+ export const COMPACT_PLUGIN_DROP = Object.freeze([
+     'tool-bash', 'tool-pwsh', 'tool-fs', 'tool-fs-search', 'tool-jobs', 'tool-schedule',
+     'tool-web', 'tool-document',
+-    'tool-plugin-manager', 'tool-plugin-market',
++    'tool-plugin-market',
+ ]);

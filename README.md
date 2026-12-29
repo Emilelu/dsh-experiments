@@ -13,6 +13,14 @@ DeepSeek Harness 的 6 个已归档实验仓库合集（原仓库已删除），
 
 完整元数据：[MANIFEST.md](MANIFEST.md) · 全部 commit 记录：[COMMITS.md](COMMITS.md)
 
+## 后续修复记录
+
+原六个项目及其历史保持不变；后续实测修复按日期追加，明确区分成功、撤回与未解决项。
+
+| 日期 | 记录 | 内容 |
+|---|---|---|
+| 2026-12-29 | [Desktop 会话恢复与移动](repairs/2026-12-29-desktop-session-recovery/) | v3 工作区路径兼容、OPS 管理工具、Live Compact 原会话恢复、真实移动验收及 WCU 策略拒绝调查 |
+
 ---
 
 [← Emilelu](https://github.com/Emilelu/Emilelu)

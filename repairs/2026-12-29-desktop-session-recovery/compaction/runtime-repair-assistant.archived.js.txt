@@ -1,0 +1,50 @@
+// ARCHIVED, DISABLED, NOT AN INSTALLABLE BUNDLE. Session IDs below are synthetic fixtures.
+export const inject = ["tools", "agents", "agentPresets", "tokenMeter", "llm"];
+const TARGETS = ["session-00000000-0000-4000-8000-000000000001", "session-00000000-0000-4000-8000-000000000002"];
+const object = v => v?.[Symbol.for("cordis.original")] ?? v;
+function view(ctx,id) {
+  const agent=object(ctx.agents.get(id)); if(!agent)return {id,loaded:false};
+  const engine=object(ctx.agentPresets.serviceFor(agent,"compaction") ?? agent.ctx.get("compaction"));
+  const entry=engine?.ctx?.fiber?.entry;
+  let measured;try{measured=ctx.tokenMeter.measure(agent.session,agent.session.requestHeader());}catch(error){measured={error:String(error.message)};}
+  const cfg=engine?.config ?? {};
+  return {id,loaded:true,status:agent.status,preset:agent.session.header.agentPreset,composedPreset:ctx.agentPresets.composedPreset(agent.ctx),registryPreset:ctx.agentPresets.presetForSession(agent.session),seq:agent.session.seq,nodes:agent.session.surface.nodes.length,engine:engine?.constructor?.name,module:entry?.options?.name,entryId:entry?.options?.id,thresholdRatio:cfg.thresholdRatio,summarizationProvider:cfg.summarizationProvider,summarizationModel:cfg.summarizationModel,maxTokens:cfg.maxTokens,minSummaryTokens:cfg.minSummaryTokens,measuredTokens:measured?.totalTokens,canCompact:typeof engine?.compactNow==="function",model:agent.model.current()};
+}
+export function apply(ctx) {
+  const handles=new Map();
+  const attempts=new Set();
+  ctx.effect(()=>async()=>{for(const h of handles.values())await h.dispose();});
+  ctx.effect(()=>ctx.tools.register({
+    name:"long_session_repair",host:"independent",
+    description:"Repair only two fixed user-authorized long sessions. status reads effective engine. load opens original ID/preset without a model. configure uses the supported config editor to set the dedicated summary policy. compact makes one bounded native checkpoint attempt on an idle target using Live Compact, preserves raw history, and can consume model quota. Never changes IDs, selected model, permissions or credentials.",
+    parameters:{type:"object",properties:{action:{type:"string",enum:["status","load","configure","compact","document","unload","apply-policy"]},id:{type:"string",enum:TARGETS}},required:["action"],additionalProperties:false},
+    isConcurrencySafe:args=>args.action==="status",
+    output:{schema:{type:"string"},render:(_args,text)=>[{type:"text",text}]},
+    async execute(args,exec){if(args.action==="apply-policy"){
+if(!TARGETS.includes(args.id))throw Error("Explicit repair target required");
+const a=object(ctx.agents.get(args.id));if(!a||a.status!=="idle")throw Error("Target must be idle");
+if(ctx.agentPresets.presetForSession(a.session)!=="ops-ptc"||ctx.agentPresets.composedPreset(a.ctx)!=="ops-ptc")throw Error("Expected persisted OPS preset");
+const e=object(ctx.agentPresets.serviceFor(a,"compaction"));const entry=e?.ctx?.fiber?.entry;
+if(entry?.options?.id!=="compaction-basic"||entry.options.name!=="dsh-live-compact")throw Error("Unexpected compaction row");
+await entry.update({...entry.options,config:{...entry.options.config,...{"thresholdRatio":0.7,"summarizationProvider":"magpie","summarizationModel":"workbuddy-ai/deepseek-v4.1-flash","maxTokens":65536,"minSummaryTokens":32768,"maxSummaryOmissions":0,"maxPressureFailures":1,"maxOverflowRetries":1,"forceCurrentModel":false,"modelPolicies":[{"provider":"magpie","model":"group/never-stuck","thresholdRatio":0.38},{"provider":"magpie-remote","model":"group/4.1","thresholdRatio":0.38}]}}},true,true);
+await entry.fiber.update(entry.options.config,true);await entry.fiber.await();return JSON.stringify(view(ctx,args.id));
+}if(args.action==="unload"){const h=handles.get(args.id);if(!h)return JSON.stringify({id:args.id,owned:false,loaded:!!ctx.agents.get(args.id)});if(h.agent.status!=="idle")throw Error("Owned target must be idle");await h.dispose();handles.delete(args.id);return JSON.stringify({id:args.id,owned:true,loaded:!!ctx.agents.get(args.id)});}if(args.action==="document"){const a=object(ctx.agents.get("session-00000000-0000-4000-8000-000000000002"));const e=a&&object(ctx.agentPresets.serviceFor(a,"compaction")??a.ctx.get("compaction"));return JSON.stringify({engineConfig:e?.config,liveConfig:Object.fromEntries(Object.entries(e?.liveConfig??{}).map(([k,v])=>[k,v&&typeof v.get==="function"?v.get():v])),entry:e?.ctx?.fiber?.entry?.options,publicReplyProof:a?a.session.snapshotEvents().filter(v=>v.type==="assistant/message").slice(-1).map(v=>({seq:v.seq,keys:Object.keys(v.data.message??{}),role:v.data.message?.role,content:(v.data.message?.content??[]).filter(p=>["text","output_text"].includes(p.type)&&(!p.channel||["final","commentary"].includes(p.channel))),stopReason:v.data.message?.stopReason,usage:v.data.usage})):[],sessionApi:a?Object.getOwnPropertyNames(Object.getPrototypeOf(a.session)):[],sessionKeys:a?Object.keys(a.session):[],rawPreset: a?object(ctx.agentPresets).presetForSession(object(a.session)):null,selectedEvents:a?a.session.snapshotEvents().filter(v=>v.type==="agent-preset/selected"):[],eventTail:a?a.session.snapshotEvents().slice(-16).map(v=>({type:v.type,seq:v.seq,keys:Object.keys(v.data??{}),size:JSON.stringify(v.data??{}).length})):[],compositions:await ctx.agentPresets.inspectCompositions(),document:await ctx.agentPresets.readDocument("cordis"),metadata:await ctx.agentPresets.list(),summaryInfo:await ctx.llm.resolveModelInfo("magpie","workbuddy-ai/deepseek-v4.1-flash",exec.signal)});}if(args.action==="load"){if(!TARGETS.includes(args.id))throw Error("Explicit repair target required");if(!ctx.agents.get(args.id)){const h=await ctx.agents.resume({resumeSessionId:args.id,setup:async(c,a)=>{const preset=ctx.agentPresets.presetForSession(a.session);if(preset)await ctx.agentPresets.mount(c,preset);},signal:exec.signal});handles.set(args.id,h);}}else if(args.action==="configure"||args.action==="compact"){
+if(!TARGETS.includes(args.id))throw Error("Explicit repair target required");
+const a=object(ctx.agents.get(args.id));if(!a||a.status!=="idle")throw Error("Target must be loaded and idle");
+const e=object(ctx.agentPresets.serviceFor(a,"compaction")??a.ctx.get("compaction"));
+const entry=e?.ctx?.fiber?.entry;
+if(!["dsh-live-compact","file:///ARCHIVE-ONLY/retired-summary-engine.js"].includes(entry?.options?.name))throw Error("Live Compact must own target");
+if(args.action==="configure"){
+  const editor=e.ctx.get("configEditor");if(typeof editor?.edit!=="function")throw Error("No supported config editor");
+  await editor.edit(entry,current=>({...current,...{"thresholdRatio":0.7,"summarizationProvider":"magpie","summarizationModel":"workbuddy-ai/deepseek-v4.1-flash","maxTokens":65536,"minSummaryTokens":32768,"maxSummaryOmissions":0,"maxPressureFailures":1,"maxOverflowRetries":1,"forceCurrentModel":false,"modelPolicies":[{"provider":"magpie","model":"group/never-stuck","thresholdRatio":0.38},{"provider":"magpie-remote","model":"group/4.1","thresholdRatio":0.38}]}}));
+}else{
+  if(attempts.has(args.id))throw Error("One compact attempt per helper activation; inspect outcome before changing anything");
+  attempts.add(args.id);
+  const before=view(ctx,args.id);
+  const signal=AbortSignal.any([exec.signal,AbortSignal.timeout(240000)].filter(Boolean));
+  await e.compactNow(a,signal);
+  return JSON.stringify({id:args.id,before,after:view(ctx,args.id)});
+}
+}else if(args.action!=="status")throw Error("Unsupported");const methods=s=>{const names=new Set();for(let p=s;p&&p!==Object.prototype;p=Object.getPrototypeOf(p))for(const n of Object.getOwnPropertyNames(p)){const d=Object.getOwnPropertyDescriptor(p,n);if(n!=="constructor"&&!n.startsWith("_")&&typeof d?.value==="function")names.add(n);}return [...names].sort();};return JSON.stringify({targets:TARGETS.map(id=>view(ctx,id)),agentsApi:methods(ctx.agents),presetsApi:methods(ctx.agentPresets)});}
+  }));
+}

@@ -1,0 +1,109 @@
+{
+  "date": "2026-12-29",
+  "timezone": "Asia/Shanghai",
+  "hostVersion": "0.4.0-rc.1",
+  "packages": {
+    "sessionManager": "0.8.5",
+    "ops": "0.5.12",
+    "liveCompact": "1.3.5"
+  },
+  "workspaceSchemaVersion": 3,
+  "offlineRecovery": [
+    {
+      "case": "orphan-root-session-A",
+      "eventsPreserved": 52804,
+      "appendedClosers": 0,
+      "historyIdentical": true
+    },
+    {
+      "case": "orphan-root-session-B",
+      "eventsPreserved": 2876,
+      "appendedClosers": 0,
+      "historyIdentical": true
+    }
+  ],
+  "longSession": {
+    "actualPreset": "ops-ptc",
+    "initialHeaderPreset": "cordis",
+    "presetSelectionEvidence": [
+      {
+        "seq": 4,
+        "preset": "cordis"
+      },
+      {
+        "seq": 2521,
+        "preset": "ops-ptc"
+      }
+    ],
+    "compaction": {
+      "beforeEstimatedTokens": 1004933,
+      "afterEstimatedTokens": 73128,
+      "beforeSurfaceNodes": 664,
+      "afterSurfaceNodes": 10,
+      "summaryEventSeq": 4443,
+      "endEventSeq": 4445,
+      "endError": false,
+      "attempts": 1
+    },
+    "reply": {
+      "text": "已恢复，可以正常回复。",
+      "inputTokens": 78093,
+      "outputTokens": 39,
+      "normalTurnEnd": true,
+      "toolsCalled": false,
+      "attempts": 1
+    },
+    "dedicatedSummary": {
+      "contextWindow": 1000000,
+      "maxTokens": 65536,
+      "minSummaryTokens": 32768,
+      "forceCurrentModel": false
+    },
+    "rawBackupsVerified": true,
+    "temporaryAssistantDisabled": true
+  },
+  "realMove": {
+    "actor": "user performed UI action; assistant verified persisted result",
+    "case": "disposable-greeting-session",
+    "from": "fixture-workspace-A",
+    "to": "fixture-workspace-B",
+    "headerAndPeerCwdAgree": true,
+    "oneWorkspaceMembership": true,
+    "removedFromSource": true,
+    "oneArtifactAcrossCwds": true,
+    "eventCount": 25,
+    "contiguousSeqRange": [
+      0,
+      24
+    ],
+    "workingDirectoryChangeSeq": 23,
+    "firstFrameOnlyHeader": true,
+    "firstFrameBytes": 168,
+    "filesStableDuringRead": true,
+    "beforeAfterByteComparison": false
+  },
+  "userDeletion": {
+    "restoreRequested": false,
+    "restored": false,
+    "existingBackupPreserved": true
+  },
+  "patchRevisions": {
+    "sessionManagerBefore": "e2e95fc271461e0c5935d7aba1401ef02c320ef3ee9a3b6e12dfafba7dd43f2d",
+    "sessionManagerAfter": "5a48bb8741cbcc18fff75539cf5d333e44ab95492e00c2f8c89057f275ab3a15",
+    "pathHelper": "36cc8119b949d2a6112e4b2f4ee432326323599d3779efd9db67f81fb23db12a",
+    "opsRegisterBefore": "56f89b3d8eb32c5bb3fba5178b9fc85504c484578c9064e90d003c2700d67926",
+    "opsRegisterAfter": "4d3ee705931277350e2ec9e3b53ea3afe04fe3573c87cf365a4a487470417575"
+  },
+  "privacy": {
+    "fullTranscriptsIncluded": false,
+    "sessionIdsIncluded": false,
+    "credentialsIncluded": false,
+    "localProfileSnapshotsIncluded": false
+  },
+  "limitations": [
+    "Estimates are not billed-token counts.",
+    "Compaction summaries can omit details; raw backups remain the authority.",
+    "The move was verified after the user action, without a pre-move byte-for-byte snapshot.",
+    "WCU_POLICY_DENIED is documented separately and is not claimed fixed by the move verification."
+  ]
+}
